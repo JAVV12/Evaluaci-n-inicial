@@ -9,7 +9,7 @@ export const coachingSchema = z.object({
   rolPrincipal: requiredString,
   satisfaccionVida: requiredNumber,
   satisfaccionProfesional: requiredNumber,
-  areasAtencion: z.array(z.string()).min(1, "Selecciona al menos una área."),
+  areasAtencion: z.array(z.string()).min(1, "Selecciona al menos un área."),
   areasAtencionOtra: z.string().optional(),
 
   // Section 2
