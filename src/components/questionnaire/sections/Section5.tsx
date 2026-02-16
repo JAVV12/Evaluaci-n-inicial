@@ -27,7 +27,7 @@ export function Section5({ form }: { form: UseFormReturn<CoachingFormData> }) {
               <FormControl>
                 <RadioGroup
                   onValueChange={field.onChange}
-                  defaultValue={field.value}
+                  value={field.value}
                   className="flex space-x-8"
                 >
                   <FormItem className="flex items-center space-x-3 space-y-0">
@@ -75,7 +75,7 @@ export function Section5({ form }: { form: UseFormReturn<CoachingFormData> }) {
                         min={1}
                         max={10}
                         step={1}
-                        defaultValue={[field.value]}
+                        defaultValue={[field.value ?? 5]}
                         onValueChange={(value) => field.onChange(value[0])}
                     />
                     <span className="font-bold text-primary w-10 text-center">{field.value}</span>

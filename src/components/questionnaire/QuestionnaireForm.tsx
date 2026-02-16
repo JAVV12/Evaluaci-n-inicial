@@ -43,19 +43,61 @@ export function QuestionnaireForm() {
     resolver: zodResolver(coachingSchema),
     mode: 'onChange',
     defaultValues: {
+      // Section 1
+      dedicacionActual: "",
+      rolPrincipal: "",
       satisfaccionVida: 5,
       satisfaccionProfesional: 5,
-      claridadProposito: 5,
-      nivelBloqueo: 5,
-      concienciaEmocional: 5,
-      efectividadLiderazgo: 5,
-      gestionEmocionesPresion: 5,
-      disciplinaPersonal: 5,
-      nivelCompromiso: 5,
       areasAtencion: [],
       areasAtencionOtra: "",
+
+      // Section 2
+      metas12Meses: "",
+      claridadProposito: 5,
+      metas13Anios: "",
+      sentimientoSiNoCambia: "",
+      resultadoCoaching: "",
+
+      // Section 3
+      principalReto: "",
+      tiempoReto: "",
+      accionesIntentadas: "",
+      nivelBloqueo: 5,
+      areaLimitante: "",
+
+      // Section 4
+      tresFortalezas: "",
+      tresAspectosMejorar: "",
+      creenciaLimitante: "",
+      reaccionError: "",
+      concienciaEmocional: 5,
+      dialogoInterno: "",
+
+      // Section 5
+      lideraPersonas: "",
       estiloLiderazgo: "",
+      efectividadLiderazgo: 5,
       tipoLiderDeseado: "",
+      comentariosFrecuentes: "",
+      
+      // Section 6
+      gestionEmocionesPresion: 5,
+      reaccionCritica: "",
+      desafioEmocional: "",
+      emocionFrecuente: "",
+
+      // Section 7
+      habitosPositivos: "",
+      habitoCambiar: "",
+      disciplinaPersonal: 5,
+      rutinaDiaria: "",
+
+      // Section 8
+      nivelCompromiso: 5,
+      queHaraDiferente: "",
+      temoresCambio: "",
+      indicadorExito: "",
+      mejorVersion: "",
     },
   });
 

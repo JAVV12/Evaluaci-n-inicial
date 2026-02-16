@@ -25,7 +25,7 @@ export function Section2({ form }: { form: UseFormReturn<CoachingFormData> }) {
               <FormControl>
                 <RadioGroup
                   onValueChange={field.onChange}
-                  defaultValue={field.value}
+                  value={field.value}
                   className="flex flex-col sm:flex-row space-y-2 sm:space-y-0 sm:space-x-8"
                 >
                   <FormItem className="flex items-center space-x-3 space-y-0">
