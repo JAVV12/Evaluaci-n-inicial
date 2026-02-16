@@ -32,6 +32,19 @@ export function Section1({ form }: { form: UseFormReturn<CoachingFormData> }) {
       <CardContent className="space-y-6">
         <FormField
           control={form.control}
+          name="nombreCliente"
+          render={({ field }) => (
+            <FormItem>
+              <FormLabel>Nombre completo</FormLabel>
+              <FormControl>
+                <Input placeholder="Tu nombre completo" {...field} />
+              </FormControl>
+              <FormMessage />
+            </FormItem>
+          )}
+        />
+        <FormField
+          control={form.control}
           name="dedicacionActual"
           render={({ field }) => (
             <FormItem>

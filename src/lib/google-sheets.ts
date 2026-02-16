@@ -9,6 +9,7 @@ const SHEET_NAME = "Respuestas"; // The name of the sheet (tab) in your spreadsh
 // Canonical column order to ensure data is always written correctly.
 const COLUMN_ORDER = [
     'fechaEnvio',
+    'nombreCliente',
     'dedicacionActual',
     'rolPrincipal',
     'satisfaccionVida',

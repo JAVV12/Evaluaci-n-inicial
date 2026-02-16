@@ -22,7 +22,7 @@ const steps: {
   component: SectionComponent;
   fields: (keyof CoachingFormData)[];
 }[] = [
-  { component: Section1, fields: ['dedicacionActual', 'rolPrincipal', 'satisfaccionVida', 'satisfaccionProfesional', 'areasAtencion', 'areasAtencionOtra'] },
+  { component: Section1, fields: ['nombreCliente', 'dedicacionActual', 'rolPrincipal', 'satisfaccionVida', 'satisfaccionProfesional', 'areasAtencion', 'areasAtencionOtra'] },
   { component: Section2, fields: ['metas12Meses', 'claridadProposito', 'metas13Anios', 'sentimientoSiNoCambia', 'resultadoCoaching'] },
   { component: Section3, fields: ['principalReto', 'tiempoReto', 'accionesIntentadas', 'nivelBloqueo', 'areaLimitante'] },
   { component: Section4, fields: ['tresFortalezas', 'tresAspectosMejorar', 'creenciaLimitante', 'reaccionError', 'concienciaEmocional', 'dialogoInterno'] },
@@ -44,6 +44,7 @@ export function QuestionnaireForm() {
     mode: 'onChange',
     defaultValues: {
       // Section 1
+      nombreCliente: "",
       dedicacionActual: "",
       rolPrincipal: "",
       satisfaccionVida: 5,

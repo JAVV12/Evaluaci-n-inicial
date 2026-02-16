@@ -5,6 +5,7 @@ const requiredNumber = z.coerce.number({ invalid_type_error: "Debe ser un númer
 
 export const coachingSchema = z.object({
   // Section 1
+  nombreCliente: requiredString,
   dedicacionActual: requiredString,
   rolPrincipal: requiredString,
   satisfaccionVida: requiredNumber,
