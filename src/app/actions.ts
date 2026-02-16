@@ -14,26 +14,22 @@ export async function submitQuestionnaire(data: CoachingFormData) {
   }
   
   try {
-    const { areasAtencion, areasAtencionOtra, ...restOfData } = parsedData.data;
+    const submissionData: Record<string, any> = { ...parsedData.data };
 
     // Combine 'areasAtencion' and 'areasAtencionOtra'
-    const combinedAreas = [...areasAtencion];
+    const combinedAreas = [...submissionData.areasAtencion];
     const otraIndex = combinedAreas.indexOf("Otra");
     if (otraIndex > -1) {
-      combinedAreas.splice(otraIndex, 1); // Remove "Otra" placeholder
-      if (areasAtencionOtra) {
-        combinedAreas.push(areasAtencionOtra); // Add the custom value
+      combinedAreas.splice(otraIndex, 1);
+      if (submissionData.areasAtencionOtra) {
+        combinedAreas.push(submissionData.areasAtencionOtra);
       }
     }
     
-    // Create a new object for submission that doesn't have areasAtencionOtra
-    const { areasAtencionOtra: _, ...submissionDataForSheet } = parsedData.data;
+    submissionData.areasAtencion = combinedAreas;
+    delete submissionData.areasAtencionOtra;
 
-    const submissionData = {
-      ...submissionDataForSheet,
-      fechaEnvio: new Date().toISOString(),
-      areasAtencion: combinedAreas,
-    };
+    submissionData.fechaEnvio = new Date().toISOString();
     
     await appendToSheet(submissionData);
 
