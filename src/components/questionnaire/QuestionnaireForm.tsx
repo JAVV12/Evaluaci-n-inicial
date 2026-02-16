@@ -10,7 +10,7 @@ import { coachingSchema, type CoachingFormData } from '@/lib/schema';
 import { Form } from '@/components/ui/form';
 import { Progress } from '@/components/ui/progress';
 import { useToast } from '@/hooks/use-toast';
-import { submitAndAnalyze } from '@/app/actions';
+import { submitQuestionnaire } from '@/app/actions';
 
 import { Section1, Section2, Section3, Section4, Section5, Section6, Section7, Section8 } from './sections';
 import { StepControls } from './StepControls';
@@ -58,7 +58,7 @@ export function QuestionnaireForm() {
 
   const processForm = async (data: CoachingFormData) => {
     setIsSubmitting(true);
-    const result = await submitAndAnalyze(data);
+    const result = await submitQuestionnaire(data);
     setIsSubmitting(false);
 
     if (result.success) {

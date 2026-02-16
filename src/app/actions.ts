@@ -3,7 +3,7 @@
 import { z } from "zod";
 import { coachingSchema, type CoachingFormData } from "@/lib/schema";
 
-export async function submitAndAnalyze(data: CoachingFormData) {
+export async function submitQuestionnaire(data: CoachingFormData) {
   const parsedData = coachingSchema.safeParse(data);
 
   if (!parsedData.success) {
@@ -32,8 +32,7 @@ export async function submitAndAnalyze(data: CoachingFormData) {
     };
     
     // This log simulates sending data to the specified Java backend / Google Sheets
-    // The user will perform the analysis.
-    console.log("Data successfully processed and would be sent to external service for analysis:", submissionData);
+    console.log("Data successfully processed and would be sent to external service:", submissionData);
 
     return { success: true };
   } catch (error) {
