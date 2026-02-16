@@ -3,7 +3,7 @@ import './globals.css';
 import { Toaster } from "@/components/ui/toaster"
 
 export const metadata: Metadata = {
-  title: 'Evaluación inicial',
+  title: 'Coaching Compass',
   description: 'Cuestionario de Diagnóstico Inicial para Coaching de Vida y Liderazgo',
 };
 
