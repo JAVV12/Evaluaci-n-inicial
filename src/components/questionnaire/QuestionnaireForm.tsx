@@ -14,7 +14,6 @@ import { submitAndAnalyze } from '@/app/actions';
 
 import { Section1, Section2, Section3, Section4, Section5, Section6, Section7, Section8 } from './sections';
 import { StepControls } from './StepControls';
-import { AnalysisDialog } from './AnalysisDialog';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../ui/card';
 
 type SectionComponent = React.FC<{ form: UseFormReturn<CoachingFormData> }>;
@@ -36,8 +35,6 @@ const steps: {
 export function QuestionnaireForm() {
   const [currentStep, setCurrentStep] = useState(0);
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [analysisResult, setAnalysisResult] = useState<string | null>(null);
-  const [isDialogOpen, setIsDialogOpen] = useState(false);
   const [formSubmitted, setFormSubmitted] = useState(false);
 
   const { toast } = useToast();
@@ -64,10 +61,12 @@ export function QuestionnaireForm() {
     const result = await submitAndAnalyze(data);
     setIsSubmitting(false);
 
-    if (result.success && result.analysis) {
-      setAnalysisResult(result.analysis);
-      setIsDialogOpen(true);
+    if (result.success) {
       setFormSubmitted(true);
+      toast({
+        title: 'Cuestionario Enviado',
+        description: 'Tus respuestas han sido enviadas con éxito.',
+      });
     } else {
       toast({
         variant: 'destructive',
@@ -92,7 +91,7 @@ export function QuestionnaireForm() {
   const progressValue = ((currentStep + 1) / steps.length) * 100;
   const CurrentSection = steps[currentStep].component;
 
-  if (formSubmitted && !isDialogOpen) {
+  if (formSubmitted) {
     return (
         <Card className="w-full">
             <CardHeader>
@@ -102,7 +101,7 @@ export function QuestionnaireForm() {
                 </CardDescription>
             </CardHeader>
             <CardContent>
-                <p className="text-center text-muted-foreground">Recibirás un resumen de tu diagnóstico en breve.</p>
+                <p className="text-center text-muted-foreground">Gracias por completar el cuestionario. Me pondré en contacto contigo pronto.</p>
             </CardContent>
         </Card>
     );
@@ -125,11 +124,6 @@ export function QuestionnaireForm() {
           </form>
         </Form>
       </div>
-      <AnalysisDialog
-        isOpen={isDialogOpen}
-        onClose={() => setIsDialogOpen(false)}
-        analysis={analysisResult || ''}
-      />
     </>
   );
 }
