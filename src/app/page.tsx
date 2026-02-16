@@ -8,7 +8,7 @@ export default function Home() {
         <div className="flex items-center gap-4">
           <Logo className="h-12 w-12 text-primary" />
           <div>
-            <h1 className="text-2xl font-bold tracking-tight text-foreground font-headline">Coaching Compass</h1>
+            <h1 className="text-2xl font-bold tracking-tight text-foreground font-headline">Evaluación inicial</h1>
             <p className="text-muted-foreground">Tu guía hacia la claridad y el crecimiento.</p>
           </div>
         </div>
