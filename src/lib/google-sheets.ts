@@ -6,6 +6,51 @@ import { google } from "googleapis";
 const SPREADSHEET_ID = "1s-fWKFCiSJt2XmbeH-EajO_C0SN1LNUlcH0a19RSaRQ";
 const SHEET_NAME = "Respuestas"; // The name of the sheet (tab) in your spreadsheet
 
+// Canonical column order to ensure data is always written correctly.
+const COLUMN_ORDER = [
+    'fechaEnvio',
+    'dedicacionActual',
+    'rolPrincipal',
+    'satisfaccionVida',
+    'satisfaccionProfesional',
+    'areasAtencion',
+    'metas12Meses',
+    'claridadProposito',
+    'metas13Anios',
+    'sentimientoSiNoCambia',
+    'resultadoCoaching',
+    'principalReto',
+    'tiempoReto',
+    'accionesIntentadas',
+    'nivelBloqueo',
+    'areaLimitante',
+    'tresFortalezas',
+    'tresAspectosMejorar',
+    'creenciaLimitante',
+    'reaccionError',
+    'concienciaEmocional',
+    'dialogoInterno',
+    'lideraPersonas',
+    'estiloLiderazgo',
+    'efectividadLiderazgo',
+    'tipoLiderDeseado',
+    'comentariosFrecuentes',
+    'gestionEmocionesPresion',
+    'reaccionCritica',
+    'desafioEmocional',
+    'emocionFrecuente',
+    'habitosPositivos',
+    'habitoCambiar',
+    'disciplinaPersonal',
+    'rutinaDiaria',
+    'nivelCompromiso',
+    'queHaraDiferente',
+    'temoresCambio',
+    'indicadorExito',
+    'mejorVersion',
+];
+
+
 async function getSheetsService() {
   // Make sure you have GOOGLE_SHEETS_CLIENT_EMAIL and GOOGLE_SHEETS_PRIVATE_KEY in your .env file
   const auth = new google.auth.GoogleAuth({
@@ -47,23 +92,22 @@ export async function appendToSheet(data: Record<string, any>) {
         range: `${SHEET_NAME}!1:1`,
     });
 
-    let headers = headerResult.data.values?.[0];
+    const headers = headerResult.data.values?.[0];
 
-    // If no headers, create them from the current data keys and write to sheet
+    // If no headers, create them from our canonical list
     if (!headers || headers.length === 0) {
-        headers = Object.keys(data);
         await sheets.spreadsheets.values.update({
             spreadsheetId: SPREADSHEET_ID,
             range: `${SHEET_NAME}!A1`,
             valueInputOption: "USER_ENTERED",
             requestBody: {
-                values: [headers],
+                values: [COLUMN_ORDER],
             },
         });
     }
 
-    // Map data to sheet header order
-    const values = headers.map(header => {
+    // Map data to our canonical header order to ensure consistency
+    const values = COLUMN_ORDER.map(header => {
         const value = data[header];
         return value ?? ""; // Use empty string for undefined/null values
     });
@@ -77,7 +121,7 @@ export async function appendToSheet(data: Record<string, any>) {
       },
     });
   } catch (error) {
-    console.error("Error appending to Google Sheet:", error);
+    console.error("Error appending to Google Sheet:", JSON.stringify(error, null, 2));
     // Re-throw the error to be caught by the server action
     throw new Error("No se pudo guardar la información en la hoja de cálculo.");
   }
