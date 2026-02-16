@@ -52,7 +52,7 @@ export function QuestionnaireForm() {
       areasAtencionOtra: "",
 
       // Section 2
-      metas12Meses: "",
+      metas12Meses: undefined,
       claridadProposito: 5,
       metas13Anios: "",
       sentimientoSiNoCambia: "",
@@ -74,7 +74,7 @@ export function QuestionnaireForm() {
       dialogoInterno: "",
 
       // Section 5
-      lideraPersonas: "",
+      lideraPersonas: undefined,
       estiloLiderazgo: "",
       efectividadLiderazgo: 5,
       tipoLiderDeseado: "",
@@ -110,7 +110,7 @@ export function QuestionnaireForm() {
       setFormSubmitted(true);
       toast({
         title: 'Cuestionario Enviado',
-        description: 'Tus respuestas han sido enviadas con éxito.',
+        description: 'Tus respuestas han sido enviadas con éxito a la hoja de cálculo.',
       });
     } else {
       toast({

@@ -65,15 +65,12 @@ export async function appendToSheet(data: Record<string, any>) {
     // Map data to sheet header order
     const values = headers.map(header => {
         const value = data[header];
-        if (Array.isArray(value)) {
-            return value.join(", ");
-        }
         return value ?? ""; // Use empty string for undefined/null values
     });
 
     await sheets.spreadsheets.values.append({
       spreadsheetId: SPREADSHEET_ID,
-      range: `${SHEET_NAME}!A1`,
+      range: SHEET_NAME, // Append to the sheet, it will find the first empty row.
       valueInputOption: "USER_ENTERED",
       requestBody: {
         values: [values],

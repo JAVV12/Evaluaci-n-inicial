@@ -26,7 +26,8 @@ export async function submitQuestionnaire(data: CoachingFormData) {
       }
     }
     
-    submissionData.areasAtencion = combinedAreas;
+    // The data sent to sheets should be flat. We join the array here.
+    submissionData.areasAtencion = combinedAreas.join(', ');
     delete submissionData.areasAtencionOtra;
 
     submissionData.fechaEnvio = new Date().toISOString();
