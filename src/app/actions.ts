@@ -2,6 +2,7 @@
 
 import { z } from "zod";
 import { coachingSchema, type CoachingFormData } from "@/lib/schema";
+import { appendToSheet } from "@/lib/google-sheets";
 
 export async function submitQuestionnaire(data: CoachingFormData) {
   const parsedData = coachingSchema.safeParse(data);
@@ -24,20 +25,22 @@ export async function submitQuestionnaire(data: CoachingFormData) {
         combinedAreas.push(areasAtencionOtra); // Add the custom value
       }
     }
+    
+    // Create a new object for submission that doesn't have areasAtencionOtra
+    const { areasAtencionOtra: _, ...submissionDataForSheet } = parsedData.data;
 
     const submissionData = {
-      ...restOfData,
+      ...submissionDataForSheet,
       fechaEnvio: new Date().toISOString(),
       areasAtencion: combinedAreas,
     };
     
-    // This log simulates sending data to the specified Java backend / Google Sheets
-    console.log("Data successfully processed and would be sent to external service:", submissionData);
+    await appendToSheet(submissionData);
 
     return { success: true };
   } catch (error) {
     console.error("Error during submission:", error);
-    const errorMessage = "Hubo un error al procesar tus respuestas.";
+    const errorMessage = error instanceof Error ? error.message : "Hubo un error al procesar tus respuestas.";
     return { success: false, error: errorMessage };
   }
 }

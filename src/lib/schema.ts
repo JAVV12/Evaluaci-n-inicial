@@ -36,9 +36,9 @@ export const coachingSchema = z.object({
 
   // Section 5
   lideraPersonas: z.enum(["Sí", "No"], { required_error: "Selecciona una opción." }),
-  estiloLiderazgo: requiredString,
-  efectividadLiderazgo: requiredNumber,
-  tipoLiderDeseado: requiredString,
+  estiloLiderazgo: z.string().optional(),
+  efectividadLiderazgo: requiredNumber.optional(),
+  tipoLiderDeseado: z.string().optional(),
   comentariosFrecuentes: requiredString,
   
   // Section 6
@@ -59,14 +59,37 @@ export const coachingSchema = z.object({
   temoresCambio: requiredString,
   indicadorExito: requiredString,
   mejorVersion: requiredString,
-}).refine(data => {
+}).superRefine((data, ctx) => {
   if (data.areasAtencion.includes("Otra") && (!data.areasAtencionOtra || data.areasAtencionOtra.trim() === "")) {
-    return false;
+    ctx.addIssue({
+      code: z.ZodIssueCode.custom,
+      message: "Por favor, especifica el valor para 'Otra'.",
+      path: ["areasAtencionOtra"],
+    });
   }
-  return true;
-}, {
-  message: "Por favor, especifica el valor para 'Otra'.",
-  path: ["areasAtencionOtra"],
+  if (data.lideraPersonas === 'Sí') {
+    if (!data.estiloLiderazgo?.trim()) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        message: "Este campo es requerido.",
+        path: ['estiloLiderazgo']
+      });
+    }
+    if (data.efectividadLiderazgo === undefined || data.efectividadLiderazgo === null) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        message: "Este campo es requerido.",
+        path: ['efectividadLiderazgo']
+      });
+    }
+    if (!data.tipoLiderDeseado?.trim()) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        message: "Este campo es requerido.",
+        path: ['tipoLiderDeseado']
+      });
+    }
+  }
 });
 
 export type CoachingFormData = z.infer<typeof coachingSchema>;
