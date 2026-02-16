@@ -5,22 +5,10 @@ export function Logo(props: SVGProps<SVGSVGElement>) {
     <svg
       viewBox="0 0 100 100"
       xmlns="http://www.w3.org/2000/svg"
+      fill="currentColor"
       {...props}
     >
-      <g>
-        <circle cx="50" cy="50" r="48" stroke="currentColor" strokeWidth="4" fill="none" />
-        <text 
-          x="50%" 
-          y="50%" 
-          dy=".3em" 
-          textAnchor="middle" 
-          fontSize="28" 
-          fontWeight="bold" 
-          fill="currentColor"
-          fontFamily="sans-serif">
-          JAVV
-        </text>
-      </g>
+      <path d="M22 85 L 40 56 L 48 68 L 58 54 L 78 25 C 90 28, 95 60, 88 85 L 68 85 L 58 69 L 48 78 L 40 66 Z" />
     </svg>
   );
 }
