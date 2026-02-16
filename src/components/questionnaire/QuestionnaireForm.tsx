@@ -53,6 +53,9 @@ export function QuestionnaireForm() {
       disciplinaPersonal: 5,
       nivelCompromiso: 5,
       areasAtencion: [],
+      areasAtencionOtra: "",
+      estiloLiderazgo: "",
+      tipoLiderDeseado: "",
     },
   });
 
